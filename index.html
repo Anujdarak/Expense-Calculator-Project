@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <title>Money Tracker - Personal Finance Manager</title>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <h1>💰 Money Tracker</h1>
+        <p class="subtitle">Track your income and expenses wisely</p>
+      </header>
+
+      <main class="container">
+        <section class="summary-cards">
+          <div class="card income-card">
+            <div class="card-icon">📈</div>
+            <div class="card-content">
+              <p class="card-label">Total Income</p>
+              <p class="card-amount" id="totalIncome">$0.00</p>
+            </div>
+          </div>
+
+          <div class="card expense-card">
+            <div class="card-icon">📉</div>
+            <div class="card-content">
+              <p class="card-label">Total Expenses</p>
+              <p class="card-amount" id="totalExpenses">$0.00</p>
+            </div>
+          </div>
+
+          <div class="card balance-card">
+            <div class="card-icon">💵</div>
+            <div class="card-content">
+              <p class="card-label">Balance</p>
+              <p class="card-amount" id="balance">$0.00</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="transaction-form-section">
+          <h2>Add Transaction</h2>
+          <form id="transactionForm" class="transaction-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="description">Description</label>
+                <input type="text" id="description" placeholder="e.g., Salary, Groceries" required />
+              </div>
+
+              <div class="form-group">
+                <label for="amount">Amount ($)</label>
+                <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="type">Type</label>
+                <select id="type" required>
+                  <option value="income">Income</option>
+                  <option value="expense">Expense</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" required>
+                  <option value="salary">Salary</option>
+                  <option value="freelance">Freelance</option>
+                  <option value="investment">Investment</option>
+                  <option value="food">Food & Dining</option>
+                  <option value="transport">Transportation</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="entertainment">Entertainment</option>
+                  <option value="bills">Bills & Utilities</option>
+                  <option value="health">Healthcare</option>
+                  <option value="education">Education</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add Transaction</button>
+          </form>
+        </section>
+
+        <section class="visualizations">
+          <div class="viz-container">
+            <h2>Category Breakdown</h2>
+            <div id="categoryChart" class="category-chart"></div>
+          </div>
+
+          <div class="viz-container">
+            <h2>Income vs Expenses</h2>
+            <div id="comparisonChart" class="comparison-chart"></div>
+          </div>
+        </section>
+
+        <section class="transactions-section">
+          <div class="section-header">
+            <h2>Transaction History</h2>
+            <button id="clearAll" class="btn btn-secondary">Clear All</button>
+          </div>
+          <div id="transactionsList" class="transactions-list"></div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
